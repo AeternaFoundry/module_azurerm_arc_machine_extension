@@ -17,5 +17,15 @@ resource "azurerm_arc_machine_extension" "arc_machine_extensions" {
   settings                  = each.value.settings
   tags                      = each.value.tags
   type_handler_version      = each.value.type_handler_version
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
